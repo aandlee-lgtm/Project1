@@ -611,6 +611,20 @@ Built when the owner sent **build_new** after item 27 was discussed (below).
     frames. Crops set elsewhere are never replaced; *Send suggested crops* switches this off;
   - folders are re-analysed once (analysis version 6).
 
+### After 1.12.0
+28. **Insta20: 20 Instagram-worthy photos, no selecting.** The owner asked for a quick local app that looks
+    into a folder on their machine and selects the 20 most Instagram-worthy photos without them having to
+    select.
+    - Decided: a separate small tool (`Insta20.command` / `insta20.py`) that reuses PhotoSelect's decoding,
+      subject finding and burst grouping, so it is usable now and the PhotoSelect app (still 1.12.0) is
+      unchanged. The same feature inside the app is backlog 28, Planned.
+    - How it picks: Apple's on-device aesthetics score (macOS 15+, 60 %) plus focus, composition, colour,
+      light and exposure (40 %; 100 % when Apple's score is unavailable). One frame per burst or repeated
+      framing; screenshots and documents, extreme panoramas and the softest photos are marked down.
+    - Output: JPEG copies without metadata and a results page in ~/Pictures/Insta20. Originals are only read.
+    - Tested on Linux with sample JPEG, HEIC and RAW files. Not yet run on a Mac: the folder dialog, the
+      first-run set-up and Apple's aesthetics score.
+
 ---
 
 ## 2. Definitions (draft glossary for the user instructions)
@@ -663,6 +677,8 @@ Built when the owner sent **build_new** after item 27 was discussed (below).
 | **Diagnostic report** | Help → Create Diagnostic Report…: a text file for troubleshooting, with no images and no full paths. |
 | **Lightroom stars** | How PhotoSelect results appear in Lightroom Classic: Keep 3★, Consider 2★, Drop 1★, Liked 5★. Your decision wins over the suggestion. |
 | **PhotoSelect keywords** | Keywords added in Lightroom under PhotoSelect › (Keep, Consider, Drop, Liked, Burst NNN, Near-identical, Camera preview, Borderline, From PhotoSelect) for Smart Collections. They are not included when exporting images. |
+| **Insta20** | A separate small tool that picks the 20 most Instagram-worthy photos in a folder and saves JPEG copies in ~/Pictures/Insta20. |
+| **Aesthetics score** | Apple's on-device rating of how pleasing a photo looks (macOS 15 and later). Used by Insta20 only. |
 | **build_new** | The owner's keyword that authorises building and releasing a new version from the planned backlog items. First used for 1.3.0. |
 
 ---

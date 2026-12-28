@@ -240,3 +240,16 @@ installs that DMG on separate clean macOS 14 and 15 runners and runs
 Development from source on any OS: `pip install -r requirements.txt && python app.py`, which
 opens the interface in your browser. Unit tests: `cd tests && python -m unittest`. The DNG
 tests need the `pidng` package.
+
+## Insta20: the 20 most Instagram-worthy photos in a folder
+
+A separate small tool, not part of the PhotoSelect app. On a Mac, double-click `Insta20.command` and choose
+a folder (subfolders are included). It picks 20 photos, one per burst and with variety, and opens a page
+showing them with the reasons. The picks are saved as JPEGs ready to post (sRGB, up to 2,160 px, location
+and other metadata removed) in `~/Pictures/Insta20/`. Originals are only read and nothing is uploaded.
+
+* The first run needs Python 3 and an internet connection, to install its libraries in its own folder.
+* On macOS 15 and later the ranking uses Apple's on-device photo aesthetics score plus focus, composition,
+  colour and light; on older systems only the last four, which are simple measurements rather than taste.
+* Reads JPEG, HEIC, PNG, TIFF and RAW. Photos library packages are skipped: export from Photos first.
+* From a terminal: `./Insta20.command ~/Pictures/Trip --count 10`.
